@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>GTO 範圍矩陣與勝率計算機</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    
+    <h2>我的第一個 GTO 矩陣</h2>
+    
+    <div id="dashboard">
+        <span id="combo-text">已選組合: 0 / 1326 (0.00%)</span>
+        <button id="clear-btn">清除範圍</button>
+        <div id="inference-panel" style="background: #2d3748; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ecc94b;">
+            <h3 style="margin-top: 0; margin-bottom: 10px; color: #ecc94b;">🕵️ 動態範圍過濾器</h3>
+            
+            <div style="margin-bottom: 10px;">
+                <label>位置與翻前：</label>
+                <select id="pos-select" style="padding: 5px; margin-right: 10px;"><option value="UTG">UTG</option><option value="BTN">BTN</option></select>
+                <select id="action-select" style="padding: 5px;"><option value="Open">Open Raise</option><option value="3Bet">3-Bet</option></select>
+            </div>
+    
+            <div style="margin-bottom: 10px; color: #a0aec0; font-size: 14px;">
+                (翻後邏輯：若選擇「下注」，系統將自動剔除沒擊中公牌的空氣牌)
+            </div>
+    
+            <div style="margin-bottom: 15px;">
+                <label>Flop 動作：</label>
+                <select id="flop-action" style="padding: 5px; margin-right: 10px;"><option value="check">過牌 / 尚未行動</option><option value="bet">主動下注 (擊中牌面)</option></select>
+                
+                <label>Turn 動作：</label>
+                <select id="turn-action" style="padding: 5px; margin-right: 10px;"><option value="check">過牌 / 尚未行動</option><option value="bet">繼續下注 (牌力很強)</option></select>
+                
+                <label>River 動作：</label>
+                <select id="river-action" style="padding: 5px;"><option value="check">過牌 / 尚未行動</option><option value="bet">重注 (極強牌)</option></select>
+            </div>
+    
+            <button id="apply-range-btn" style="padding: 8px 16px; background: #ecc94b; color: #1a202c; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">
+                分析並套用對手範圍
+            </button>
+        </div>
+        </div>
+    </div>
+
+    <div id="info-panel">
+        請將滑鼠移到矩陣上查看勝率
+    </div>
+
+    <div id="range-grid"></div>
+
+    <hr style="margin: 30px 0; border-color: #4a5568;">
+    
+    <h2>翻後勝率計算機</h2>
+    
+    <div id="calculator-section">
+        <div style="margin-bottom: 10px;">
+            <span>我的底牌 (Hero)：</span>
+            <button class="card-slot">🂠</button>
+            <button class="card-slot">🂠</button>
+        </div>
+        <div style="margin-bottom: 20px;">
+            <span>公牌 (Board)：</span>
+            <button class="card-slot">🂠</button>
+            <button class="card-slot">🂠</button>
+            <button class="card-slot">🂠</button>
+            <button class="card-slot">🂠</button>
+            <button class="card-slot">🂠</button>
+        </div>
+    </div>
+
+    <div id="live-stats-panel" style="background: #1a202c; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px dashed #48bb78;">
+        <h3 style="margin-top: 0; color: #48bb78;">⚡ 即時牌力與勝率分析</h3>
+        <div style="font-size: 18px; margin-bottom: 10px;">
+            目前最大牌型：<strong id="live-hand-name" style="color: #ecc94b;">請先選擇兩張底牌</strong>
+        </div>
+        <div style="font-size: 16px;">
+            預估勝率 (對抗隨機玩家)：<strong id="live-equity" style="color: #63b3ed; font-size: 24px;">--</strong>
+        </div>
+        <div style="font-size: 14px; color: #a0aec0; margin-top: 5px;">
+            <span id="live-details">模擬次數: 0 次</span>
+        </div>
+    </div>
+
+    <div id="deck-modal" style="display: none; background: #2d3748; padding: 20px; margin-top: 20px; border-radius: 8px;">
+        <h3>請選擇一張牌 <button id="close-modal" style="float: right; padding: 5px 10px; cursor: pointer;">取消</button></h3>
+        <div id="deck-grid" style="display: grid; grid-template-columns: repeat(13, 1fr); gap: 5px;"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/pokersolver@2.1.4/pokersolver.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>

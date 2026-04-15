@@ -1,0 +1,120 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e; /* 專業的暗色背景 */
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#range-grid {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr); /* 魔法在這裡：強制切成 13 欄 */
+    gap: 2px; /* 格子之間的間距 */
+    width: 100%;
+    max-width: 650px; /* 控制整個矩陣的大小 */
+    margin: 0 auto; /* 讓矩陣置中 */
+}
+
+.grid-cell {
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer; /* 滑鼠移過去變成手指圖案 */
+    user-select: none; /* 防止使用者不小心把文字反白 */
+    border-radius: 4px; /* 稍微圓角比較好看 */
+}
+
+/* 讓對子、同花、非同花有不同的底色底色 */
+.pair { background-color: #4a5568; }
+.suited { background-color: #2d3748; }
+.offsuit { background-color: #1a202c; }
+
+/* 滑鼠滑過去的高光特效 */
+.grid-cell:hover {
+    background-color: #718096;
+}
+/* 儀表板排版 */
+#dashboard {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#clear-btn {
+    margin-left: 20px;
+    padding: 8px 16px;
+    background-color: #e53e3e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#clear-btn:hover {
+    background-color: #c53030;
+}
+
+/* 核心：選中狀態的特效 */
+.grid-cell.selected {
+    box-shadow: inset 0 0 0 3px #fbbf24; /* 內發光黃色邊框 */
+    color: #fbbf24; /* 文字變黃色 */
+    background-color: #2d3748; /* 稍微壓暗底色凸顯邊框 */
+}
+/* 【新增】單卡資訊面板的樣式 */
+#info-panel {
+    background-color: #2d3748;
+    color: #a0aec0;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-size: 16px;
+    min-height: 24px; /* 固定高度避免畫面跳動 */
+    border: 1px solid #4a5568;
+}
+
+/* 讓面板裡的強調文字變成亮綠色 */
+.highlight-winrate {
+    color: #48bb78;
+    font-weight: bold;
+}
+
+/* 撲克牌空位的樣式 */
+.card-slot {
+    width: 45px;
+    height: 60px;
+    font-size: 20px;
+    margin-right: 5px;
+    cursor: pointer;
+    background-color: #4a5568;
+    color: white;
+    border: 1px solid #718096;
+    border-radius: 4px;
+}
+
+.card-slot:hover {
+    background-color: #718096;
+}
+
+/* 牌庫按鈕的樣式 */
+.deck-card {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: white;
+    border: none;
+    border-radius: 4px;
+}
+
+/* 花色顏色 */
+.red-suit { color: #e53e3e; }
+.black-suit { color: #1a202c; }
+
+/* 被選走的死牌 (Dead Cards) 狀態 */
+.deck-card:disabled {
+    background-color: #2d3748; /* 變成跟背景一樣的暗色 */
+    color: #4a5568; /* 文字變暗 */
+    cursor: not-allowed; /* 滑鼠變成禁止符號 */
+    opacity: 0.5; /* 半透明 */
+    border: 1px solid #4a5568;
+}
